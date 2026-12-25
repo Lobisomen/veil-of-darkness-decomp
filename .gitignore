@@ -1,0 +1,25 @@
+# Only the source that gives the original's machine code is meant for the repository. So everything is left out,
+# except what is named here.
+/*
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/settings.example.ini
+!/config/
+!/docs/
+!/src/
+!/tools/
+/tools/.venv/
+
+# In any folder: the files of the game and of the compilers, and what is made from them
+__pycache__/
+*.[cC][oO][mM]
+*.[dD][lL][lL]
+*.[eE][xX][eE]
+*.[iI][mM][gG]
+*.[lL][iI][bB]
+*.[oO][bB][jJ]
+*.[oO][vV][lL]
+*.[tT][aA][bB]
+*.[zZ][iI][pP]

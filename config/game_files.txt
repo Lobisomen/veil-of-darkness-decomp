@@ -1,0 +1,6 @@
+# The programs of the game as GOG sells it: SHA-256 and name. The other files are only needed to play. See ready.py.
+b4f8d81e460223df81f10244ac3c8743f66bce8cad4d52476b039f761733396e CODE.1
+3ae10391a631bbe0c9c79bef532122eadc27fc976ca6270108201bee87042141 CODE.2
+451b842ae053221ac94fff83b824d191281df52b0791abea9dc874b5eab85dee SETUP.COM
+80eb13055e61e440b305ddd120f578d77f255b842ee80e3e48b53a619fb7a03d V
+a91acbd784a0a4cacbe0fa7b6a88179629a103d4c6f4703f5551e30f50e624f8 VEIL.COM
