@@ -141,7 +141,7 @@ void sound_card_stop(void)
 }
 
 /* CODE.2 172f:1f94 */
-void sample_rate_set(int value)
+void sample_repeat_end(int value)
 {
     if (config->sound_on) {
         _BX = 0x0c;

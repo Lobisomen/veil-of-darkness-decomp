@@ -1800,7 +1800,7 @@ void scene_11(void)
         page_copy(page_hidden);
         page_draw_set(page_hidden);
         if (i == 10) {
-            sample_rate_set(1);
+            sample_repeat_end(1);
             sample_play(first_sample + 4);
         }
         drops_step();

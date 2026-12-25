@@ -219,9 +219,9 @@ void movie_play(int whole, int front, int back, int row, int column, int id)
             ticks_mark_set();
             movie_time++;
             if (movie_time == 0x15 && id == 0x14)
-                sample_rate_set(1);
+                sample_repeat_end(1);
             if (movie_time == 0x27 && id == 0x10)
-                sample_rate_set(1);
+                sample_repeat_end(1);
             break;
         case 0x89:
             n = movie_read(movie);
