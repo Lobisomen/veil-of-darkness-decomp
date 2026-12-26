@@ -678,7 +678,7 @@ void game_data_load(void)
     game.story[MAY_DIG] = 1;
 }
 
-/* The question from the manual. In the copy at hand it is switched off here too. */
+/* Asks the question from the manual before a new game, unless it was answered already. In the copy from GOG this is switched off. */
 /* CODE.2 0050:0f98 */
 void game_start(void)
 {
@@ -686,12 +686,12 @@ void game_start(void)
     engine_start("RESOURCE.");
     message_look_set(message_font, 1, 0x3c);
     text_size = 9;
-    config->code_known++;
+    config->countdown_on++;
     game_data_load();
     page_draw_set(0);
     sprites_draw(0, 0, resource_get(3));
     if (config->kind == 0) {
-        if (config->code_known == 1)
+        if (config->code_known != 1)
             code_ask(0);
         palette_fade_in(palette_game, 0, 0xff, 0, 0, 0);
         screen_hook_set(colors_tick);

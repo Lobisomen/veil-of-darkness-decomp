@@ -3,8 +3,8 @@
     python tools/build.py [--diff] [--as-installed]
 
 The result is in build/: CODE.1, CODE.2, VEIL.COM (launcher), V (graphics driver) and SETUP.COM. They load their pictures, sounds and rooms from the installed game.
-build/ holds what the linker made, unchanged. In the installed CODE.2 of GOG two bytes are not as the compiler wrote them (the copy protection is
-switched off); they are reported as different. --as-installed also writes a copy with these two bytes changed to build/as-installed/. That copy is patched, not built.
+build/ holds what the linker made, unchanged. In the installed CODE.2 of GOG three bytes are not as the compiler wrote them (the copy protection is
+switched off); they are reported as different. --as-installed also writes a copy with these three bytes changed to build/as-installed/. That copy is patched, not built.
 The order of the files below is that of the original: the relocation table and the texts in the data show it."""
 import sys,os,struct,shutil,re,time
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
@@ -52,7 +52,7 @@ def link_small():
 def short(p):
     n,e=os.path.splitext(os.path.basename(p)); return n if len(n)<=8 else n[:7]+n[-1]
 def patch(prog,b):
-    """A copy with the two bytes that were changed in the installed game (see docs/matching.md)."""
+    """A copy with the three bytes that were changed in the installed game (see docs/matching.md)."""
     if prog not in LINKS: return b
     b=bytearray(b); hs=struct.unpack_from('<H',b,8)[0]*16
     for (p,s,o),(now,was) in F.PATCH.items():

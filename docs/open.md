@@ -1,6 +1,6 @@
 # What the bytes show, and what they cannot
 
-All five programs are the same as the originals, byte for byte. (In `CODE.2` two bytes differ that were changed in the installed copy.) All 922 functions match. This page lists what is odd in them and what cannot be known. It has four parts:
+All five programs are the same as those on the disks of 1993, byte for byte. (From GOG's `CODE.2` three bytes differ that were changed there.) All 922 functions match. This page lists what is odd in them and what cannot be known. It has four parts:
 
 1. **Code of the original that does nothing**: in seven functions.
 2. **Not known**: things that the files of the game cannot answer.
@@ -153,7 +153,7 @@ So the right declaration cannot have been in a header that all of them read. The
 
 ## 4. Exceptions in the tools
 
-- `tools/funcscan.py` reads the two bytes that were changed in GOG's copy (`0050:1003` and `0050:2b32`) as `75h`, and `tools/build.py` reports them as different. Only `--as-installed` writes a copy with them changed.
+- `tools/funcscan.py` reads the three bytes that were changed in GOG's copy (`0050:0fcb`, `0050:1003` and `0050:2b32`) as they are on the disks, and `tools/build.py` reports them as different. Only `--as-installed` writes a copy with them changed.
 - TLINK reports `_ticks_wait` twice in `CODE.1`. The original has it twice too.
 - 9 tables (921 bytes: texts, instruments, colors, houses and stairs) are read from the installed game while building (`tools/tables.py`), on purpose, so that they are not in the source.
 - The headers give the address of most variables and functions. `tools/check.py` uses them to compare a function on its own.

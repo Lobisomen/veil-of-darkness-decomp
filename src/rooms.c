@@ -1021,7 +1021,7 @@ void stairs_show(int to)
     }
 }
 
-/* The game asks the question from the manual a second time here. In the copy at hand this is switched off. */
+/* The game asks the question from the manual a second time here. In the copy from GOG this is switched off. */
 /* CODE.2 0050:2a7f */
 int room_enter(int to, int door, int row, int column)
 {
@@ -1046,7 +1046,7 @@ int room_enter(int to, int door, int row, int column)
     player_enter(door);
     inventory_redraw(-3);
     message_add(0);
-    if (config->code_known == 1) {
+    if (config->code_known != 1) {
         pointer_hide();
         split = game.split_now;
         code_ask(1);

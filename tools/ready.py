@@ -37,17 +37,24 @@ def packages():
 
 def game_files():
     folder, absent, other = settings.get('game'), [], []
-    lines = [line.split() for line in open(os.path.join(ROOT, 'config', 'game_files.txt'), encoding='ascii') if line[0] != '#']
-    for digest, name in lines:
+    known, version = {}, ''
+    for line in open(os.path.join(ROOT, 'config', 'game_files.txt'), encoding='ascii'):
+        if line[0] != '#':
+            digest, name, *where = line.split()
+            known.setdefault(name, {})[digest] = ''.join(where)
+    for name, digests in known.items():
         path = os.path.join(folder, name)
         if not os.path.exists(path):
             absent.append(name)
-        elif hashlib.sha256(open(path, 'rb').read()).hexdigest() != digest:
-            other.append(name)
-    good = tell(not absent, 'programs of the game in %s (%d of %d)' % (folder, len(lines) - len(absent), len(lines)),
-                'Write the folder of the installed game into settings.ini: game = ...' + ('\nNot found: ' + ', '.join(absent) if len(absent) < len(lines) else ''))
+        else:
+            digest = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+            if digest not in digests:
+                other.append(name)
+            version = version or digests.get(digest, '')
+    good = tell(not absent, 'programs of the game in %s (%d of %d)' % (folder, len(known) - len(absent), len(known)),
+                'Write the folder of the installed game into settings.ini: game = ...' + ('\nNot found: ' + ', '.join(absent) if len(absent) < len(known) else ''))
     if good:
-        good = tell(not other, 'the version from GOG', 'These files are not the known ones: ' + ', '.join(other))
+        good = tell(not other, {'GOG': 'the version from GOG', 'disks': 'the version of the disks of 1993'}.get(version, 'a known version'), 'These files are not the known ones: ' + ', '.join(other))
     return good
 
 

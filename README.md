@@ -1,8 +1,8 @@
 # Veil of Darkness, matching decompilation
 
-This is a reconstruction of the source code of *Veil of Darkness*, the adventure game for DOS by Event Horizon Software, published by Strategic Simulations, Inc. in 1993. Built with the tools of that time, it gives the original programs again, byte for byte, apart from two bytes that were changed in the copy from GOG.
+This is a reconstruction of the source code of *Veil of Darkness*, the adventure game for DOS by Event Horizon Software, published by Strategic Simulations, Inc. in 1993. Built with the tools of that time, it gives the programs of the original disks again, byte for byte. In the copy from GOG three of their bytes are changed.
 
-It was worked out from the machine code of version 1.0, as GOG sells it. Most of it was written in C, for Turbo C 2.0, the rest in assembly, for Turbo Assembler 1.0. The setup program was made with Turbo C++ 3.0.
+It was worked out from the machine code of version 1.0, as GOG sells it, and compared with the English disks of 1993. Most of it was written in C, for Turbo C 2.0, the rest in assembly, for Turbo Assembler 1.0. The setup program was made with Turbo C++ 3.0.
 
 **This repository contains source code only.** The game itself is not included: to build or play it, you need your own copy.
 
@@ -11,12 +11,12 @@ It was worked out from the machine code of version 1.0, as GOG sells it. Most of
 | Program | | The same as in the original |
 |---|---|---|
 | `CODE.1` | intro, story, ending and credits | 80,710 of 80,710 bytes |
-| `CODE.2` | the game | 122,502 of 122,504 bytes, see below |
+| `CODE.2` | the game | 122,504 of 122,504 bytes |
 | `VEIL.COM` | the launcher | 1,550 of 1,550 bytes |
 | `V` | the graphics driver for VGA | 3,767 of 3,767 bytes |
 | `SETUP.COM` | the setup program | 14,230 of 14,230 bytes |
 
-- **The copy protection is in the source.** In the copy from GOG, two bytes of `CODE.2` are changed so that the game never asks the questions from the manual. The source has the normal conditions, so these two bytes differ, and the built game asks the questions. `tools/build.py --as-installed` also writes a copy with the two bytes changed to `build/as-installed`.
+- **The copy protection is in the source.** The original asks questions from the manual, and ends the game after a while if they are not answered. In the copy from GOG, three bytes of `CODE.2` are changed so that it never does. The source is that of the original, so with GOG's copy these three bytes differ, and the built game asks the questions. `tools/build.py --as-installed` also writes a copy with the three bytes changed to `build/as-installed`.
 - **Texts, sounds, colors and levels come from your copy.** 9 tables (921 bytes, and the texts they point to) are read from your own `CODE.1` and `CODE.2` while building. All other start values are in the source.
 - **One file is not included:** the sound driver `S` is Creative's own `CT-VOICE`. The game loads it from your copy.
 
@@ -77,7 +77,7 @@ The commands are for PowerShell, in the folder of the project.
    tools\.venv\Scripts\python.exe tools\build.py
    ```
 
-With the copy from GOG, four programs should be the same, and `CODE.2` should differ only in the two bytes described above. TLINK also reports that `_ticks_wait` is there twice in `CODE.1`. That is expected, the original has it twice too. The programs are in `build`. To run them, put them into a **copy** of the game's folder. They contain everything the originals contain, so do not publish them.
+With the files of the original disks, all five programs should be the same. With the copy from GOG, four should be, and `CODE.2` should differ only in the three bytes described above. TLINK also reports that `_ticks_wait` is there twice in `CODE.1`. That is expected, the original has it twice too. The programs are in `build`. To run them, put them into a **copy** of the game's folder. They contain everything the originals contain, so do not publish them.
 
 To compare every function of `CODE.1` and `CODE.2` on its own:
 

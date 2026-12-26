@@ -6,7 +6,7 @@ from capstone import *
 G=settings.get('game'); OUT=os.path.join(settings.ROOT,'work'); os.makedirs(OUT,exist_ok=True)
 md=Cs(CS_ARCH_X86,CS_MODE_16)
 JCC=set("jo jno jb jae je jne jbe ja js jns jp jnp jl jge jle jg jcxz loop loope loopne".split())
-PATCH={('CODE.2',0x50,0x1003):(0xeb,0x75),('CODE.2',0x50,0x2b32):(0xeb,0x75)}   # changed in this copy: "jump if not equal" became "jump"; read as it was
+PATCH={('CODE.2',0x50,0x0fcb):(0x0a,0x0b),('CODE.2',0x50,0x1003):(0xeb,0x74),('CODE.2',0x50,0x2b32):(0xeb,0x74)}   # (now, was): changed in the copy from GOG; read as on the disks of 1993
 def load(n):
     d=open(os.path.join(G,n),'rb').read(); h=struct.unpack('<14H',d[:28]); hs=h[4]*16
     img=d[hs:h[2]*512-(512-h[1] if h[1] else 0)]

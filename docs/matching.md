@@ -27,8 +27,15 @@ Texts are compared by content. `tools/build.py` compares the finished programs, 
 
 `CODE.1` has the intro at `0053:0000`. The engine and the sound are the same source, linked again; only 13 of their functions differ.
 
-In the copy from GOG two jumps of `CODE.2` are changed, from "jump if not equal" to "jump", which switches off the copy protection:
-`0050:1003` (byte `3b03` of the file) for a new game, and `0050:2b32` (`5632`) later in the game. Who did it is not known.
+The English disks of 1993 (version 1.0) and the copy from GOG have the same files, but for three bytes of `CODE.2`, which switch off the copy protection. Who changed them is not known.
+
+| Place | Byte of the file | Disks | GOG | |
+|---|---|---|---|---|
+| `0050:0fcb` | `3acb` | `0b` | `0a` | The start adds 1 to `code_known` in place of `countdown_on` |
+| `0050:1003` | `3b03` | `74` | `eb` | "Jump if equal" became "jump": no question before a new game |
+| `0050:2b32` | `5632` | `74` | `eb` | The same for the question when a room is entered |
+
+The files on the disks are packed, in `DISK.001` to `DISK.003`: a table with 79 bytes for each file, then the files, with the method `-lh5-` of LHA. `INSTALL.EXE` unpacks them.
 
 ## Proven
 
@@ -61,11 +68,11 @@ In the copy from GOG two jumps of `CODE.2` are changed, from "jump if not equal"
 - The timer has a handler at 192f:014e (9 bytes) that no call shows.
 - `-d` (merge equal texts) was off: the data of both programs has the same text several times, a few bytes apart.
 - Not decided: `-f-` and `-y`. They changed nothing in the first 126 functions.
-- `CODE.1`, linked from `src/`, is identical to the original: all 80,710 bytes, with header, relocation table, data and library. `CODE.2` is too, apart from
-  the two bytes that were changed in the GOG copy (122,502 of 122,504). `tools/selftest.py` plants 8 errors to show that the checks notice them.
+- `CODE.1`, linked from `src/`, is identical to the original: all 80,710 bytes, with header, relocation table, data and library. `CODE.2` is too, all
+  122,504 bytes, compared with the disks of 1993. From the copy from GOG it differs in the three bytes above. `tools/selftest.py` plants 8 errors to show that the checks notice them.
 - 921 of these bytes are tables that the build reads from the user's copy (`tools/tables.py`). That these are equal proves only their place and size.
-- Two functions contain a byte that was changed in the GOG copy (`0050:1003` and `0050:2b32`, `eb` instead of `75`). `tools/funcscan.py`
-  puts `75` back before comparing. That it was `75` is not proven, but only this value fits the comparison in front of it.
+- Two functions contain bytes that were changed in the GOG copy (`game_start` and `room_enter`). `tools/funcscan.py` puts those of the disks back
+  before comparing.
 - The order and the borders of the files. The relocation table keeps the order of linking, and within a file Turbo C writes it in blocks of about
   1,000 bytes, backwards; a file that went through the assembler has it forwards. So a border shows as a short block. With one file cut wrongly the table differs.
   Game: main, objects, rooms, creature, pointer, talk, panels, use, movie, text, gates, protect, save, then the engine and sound.
@@ -157,7 +164,6 @@ The original names are gone, but each new name must give a number that fits betw
 | `creature_t`, 24 bytes | Flags at 0, time at 2, row 6, column 8, kind 0eh, direction 14h, number 15h. Number 0 is the player | Health at 0ch |
 | `person_t`, 16 bytes (`NPC` file) | Flags at 0eh | The rest |
 | `unknown_XX`, `nothing_XXXX` | Address and size | Meaning not known; no code uses the `unknown_` ones |
-| `countdown_on` in `config_t` | Only when it is 1 does `game.story[COUNTDOWN]` count down to the end of the game, until the question from the manual is answered | Who set it to 1: no program at hand does |
 | `stride`, `delay`, `phase`, `damage_shown` in `creature_t` | How each one is calculated and used | The words. `phase` also holds the number of a thrown object |
 | `player.ailments`, `person_poisons`, `person_infects`, `person_ages`, `person_weakens` | The bits, and the messages that the game shows for each | |
 | `object_is_weapon`, `object_is_sack`, `coins_use_up`, `picture_is_door` | The object table and the messages of the installed game | |
